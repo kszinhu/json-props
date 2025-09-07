@@ -1,0 +1,16 @@
+name = "JSON Props Template"
+grammar = "ruby"
+path_suffixes = ["json.props"]
+line_comments = ["#"]
+block_comments = [["=begin", "=end"]]
+auto_indent_using_last_non_empty_line = true
+brackets = [
+  { start = "\"", end = "\"", close = true, newline = false },
+  { start = "'", end = "'", close = true, newline = false },
+  { start = "(", end = ")", close = true, newline = false },
+  { start = "[", end = "]", close = true, newline = false },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "do", end = "end", close = true, newline = true },
+  { start = "#{", end = "}", close = true, newline = false }
+]
+word_characters = ["_"]

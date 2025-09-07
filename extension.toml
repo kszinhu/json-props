@@ -1,0 +1,11 @@
+id = "json-props-template"
+name = "JSON Props Template"
+schema_version = 1
+version = "0.0.1"
+authors = ["Cassiano Rodrigues <releases@kszinhu.dev.br>"]
+description = "Syntax highlighting and editor support for JSON Props Template files."
+repository = "https://github.com/kszinhu/json-props-template-extension"
+
+[grammars.ruby]
+repository = "https://github.com/tree-sitter/tree-sitter-ruby"
+commit = "89bd7a8e5450cb6a942418a619d30469f259e5d6"

@@ -1,0 +1,54 @@
+# JSON Props Template Example
+# Basic syntax highlighting demo for the Zed extension
+
+# Simple JSON structure
+json.user do
+  json.name "John Doe"
+  json.email "john@example.com"
+  json.active true
+end
+
+# Arrays with blocks
+json.posts do
+  json.array! @posts do |post|
+    json.id post.id
+    json.title post.title
+    json.published_at post.created_at.iso8601
+  end
+end
+
+# Using extract! method
+json.profile do
+  json.extract! current_user, :id, :name, :email
+end
+
+# With options
+json.cached_data(cache: "user_#{current_user.id}") do
+  json.expensive_calculation slow_method
+end
+
+# Partials
+json.header partial: "shared/header"
+
+# Conditional rendering
+if current_user.admin?
+  json.admin_panel do
+    json.users_count User.count
+  end
+end
+
+# Method calls as values
+json.stats do
+  json.total_posts @user.posts.count
+  json.profile_url profile_path(@user)
+  json.last_login time_ago_in_words(@user.last_sign_in_at)
+end
+
+# String interpolation
+json.welcome_message "Welcome back, #{current_user.first_name}!"
+
+# Comments work as expected
+json.metadata do
+  json.generated_at Time.current.iso8601
+  json.version "1.0"
+end
